@@ -112,13 +112,16 @@ export async function refresh(
   const ttlMs = refreshTokenTTL * 1000;
   const issuedAt = Date.now();
 
-  await db.insert(refreshTokens).values({
-    id: createId(),
-    user_id: user.id,
-    token_hash: newHash,
-    expires_at: issuedAt + ttlMs,
-    created_at: issuedAt,
-  });
+  await db.batch([
+    db.insert(refreshTokens).values({
+      id: createId(),
+      user_id: user.id,
+      token_hash: newHash,
+      expires_at: issuedAt + ttlMs,
+      created_at: issuedAt,
+    }),
+    db.update(users).set({ last_login_at: issuedAt }).where(eq(users.id, user.id)),
+  ]);
 
   const access_token = await issueAccessToken(c, { id: user.id, role: user.role }, accessTokenTTL);
 
