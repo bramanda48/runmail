@@ -9,7 +9,7 @@
   "scripts": {
     "prepare": "simple-git-hooks",
     "dev": "portless",
-    "build": "bun run -F @runmail/web build",
+    "build": "bun run --sequential -F '*' build",
     "db:migrate": "bun run -F @runmail/worker migrate",
     "db:generate": "bun run -F @runmail/db generate",
     "lint": "eslint .",
@@ -18,8 +18,7 @@
     "format:check": "prettier --check .",
     "typecheck": "bun run -F '*' typecheck",
     "test": "bun test",
-    "wrangler": "bun run -F @runmail/worker wrangler",
-    "wrangler:types": "bun run -F @runmail/worker types"
+    "wrangler": "bun run -F @runmail/worker wrangler"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
